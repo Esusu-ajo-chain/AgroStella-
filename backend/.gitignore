@@ -1,0 +1,9 @@
+/dist
+/build
+*.exe
+*.dll
+*.so
+*.dylib
+.env
+.env.local
+vendor/

@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "AgroStella",
+    "slug": "agrostella",
+    "version": "1.0.0",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTabletMode": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow AgroStella to access your camera to scan harvest QR codes."
+        }
+      ]
+    ]
+  }
+}

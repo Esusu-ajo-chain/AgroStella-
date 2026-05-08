@@ -1,0 +1,28 @@
+[package]
+name = "agrostella-contracts"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+soroban-sdk = { version = "21", features = ["contract"] }
+soroban-sdk-macros = "21"
+soroban-core = "21"
+
+[dev-dependencies]
+soroban-sdk = { version = "21", features = ["testutils"] }
+
+[[bin]]
+name = "agrostella_invoice"
+path = "src/invoice.rs"
+
+[[bin]]
+name = "agrostella_escrow"
+path = "src/escrow.rs"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

@@ -1,0 +1,44 @@
+{
+  "name": "agrostella",
+  "version": "0.1.0",
+  "description": "Decentralized Agricultural Supply Chain Finance on Stellar",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "mobile"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd contracts && cargo fetch && cd ../backend && go mod download",
+    "build": "npm run build --workspaces && cd contracts && cargo build --target wasm32-unknown-unknown --release",
+    "dev": "concurrently \"cd backend && make run\" \"cd frontend && npm run dev\"",
+    "test": "npm run test --workspaces && cd contracts && cargo test && cd ../backend && go test ./...",
+    "lint": "npm run lint --workspaces",
+    "format": "npm run format --workspaces && cd contracts && cargo fmt",
+    "docker:build": "docker build -t agrostella-backend:latest .",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "agriculture",
+    "blockchain",
+    "supply-chain",
+    "finance",
+    "rwa",
+    "africa"
+  ],
+  "author": "AgroStella Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agrostella/agrostella.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agrostella/agrostella/issues"
+  },
+  "homepage": "https://github.com/agrostella/agrostella"
+}
